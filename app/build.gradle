@@ -1,0 +1,36 @@
+plugins {
+    id "com.android.application"
+}
+
+// Kunci tetap hanya dipakai bila ada; tanpa itu APK ditandatangani kunci debug sementara.
+def keyFile = file("adzan.keystore")
+
+android {
+    namespace "com.romeoarp.adzan"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.romeoarp.adzan"
+        minSdk 26
+        targetSdk 35
+        // Nomor build GitHub, supaya APK baru bisa menimpa yang lama.
+        versionCode 1 + (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInteger()
+        versionName "1.0"
+    }
+    signingConfigs {
+        release {
+            storeFile keyFile
+            storePassword "jadwaladzan"
+            keyAlias "adzan"
+            keyPassword "jadwaladzan"
+        }
+    }
+    buildTypes {
+        release { signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { checkReleaseBuilds false }
+}

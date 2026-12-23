@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="header">#14505A</color>
+    <color name="on_header">#FFFFFF</color>
+    <color name="on_header_soft">#C5DAD8</color>
+    <color name="background">#F7F9F8</color>
+    <color name="highlight">#DCEBE9</color>
+    <color name="text">#16211F</color>
+    <color name="text_soft">#566663</color>
+    <color name="accent">#14606C</color>
+</resources>
